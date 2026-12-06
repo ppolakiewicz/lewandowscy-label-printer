@@ -128,4 +128,62 @@ public class EplLabelsTests
         Assert.Equal(10, c.OffsetXMm);
         Assert.Equal(50, c.LabelWidthMm);
     }
+
+    private static PrinterConfig Narrow(LabelRotation rotation) =>
+        new() { LabelWidthMm = 20, LabelHeightMm = 80, Rotation = rotation };
+
+    [Theory]
+    [InlineData(LabelRotation.Clockwise)]
+    [InlineData(LabelRotation.CounterClockwise)]
+    public void Image_Rotated_SendsTheTurnedBitmapOnPrinterAxes(LabelRotation rotation)
+    {
+        var job = AsText(EplLabels.Image(Narrow(rotation), new MonoBitmap(640, 160), copies: 1));
+
+        Assert.StartsWith("\nQ640,24\nq832\nS2\nD8\nZT\nR336,0\nN\nGW0,0,20,640,", job);
+    }
+
+    [Fact]
+    public void Image_Rotated_AppliesOffsetAfterTheTurnOnPrinterAxes()
+    {
+        var config = Narrow(LabelRotation.Clockwise);
+        config.OffsetXMm = 1; // 8 dots
+        var image = new MonoBitmap(640, 160);
+        image[10, 159] = true; // clockwise: (160-1-159, 10) = (0, 10); shifted: (8, 10)
+
+        var job = EplLabels.Image(config, image, copies: 1);
+
+        const string header = "GW0,0,20,640,";
+        int dataStart = AsText(job).IndexOf(header, StringComparison.Ordinal) + header.Length;
+        for (int i = 0; i < 20 * 640; i++)
+        {
+            byte expected = i == 10 * 20 + 1 ? (byte)0x7F : (byte)0xFF;
+            Assert.True(expected == job[dataStart + i], $"byte {i}: expected {expected:X2}, got {job[dataStart + i]:X2}");
+        }
+    }
+
+    [Fact]
+    public void Image_CounterClockwise_PutsTopLeftAtBottomLeftOfThePrint()
+    {
+        var image = new MonoBitmap(640, 160);
+        image[0, 0] = true; // counter-clockwise: (0, 640-1-0) = (0, 639)
+
+        var job = EplLabels.Image(Narrow(LabelRotation.CounterClockwise), image, copies: 1);
+
+        const string header = "GW0,0,20,640,";
+        int dataStart = AsText(job).IndexOf(header, StringComparison.Ordinal) + header.Length;
+        Assert.Equal(0x7F, job[dataStart + 639 * 20]);
+        Assert.Equal(0xFF, job[dataStart]);
+    }
+
+    [Fact]
+    public void TestLabelAndPattern_IgnoreRotation()
+    {
+        var plain = Narrow(LabelRotation.None);
+        var turned = Narrow(LabelRotation.Clockwise);
+
+        Assert.Equal(EplLabels.TestLabel(plain), EplLabels.TestLabel(turned));
+        Assert.Equal(
+            EplLabels.TestPattern(plain).ToPackedRows(true),
+            EplLabels.TestPattern(turned).ToPackedRows(true));
+    }
 }

@@ -8,12 +8,16 @@ public static class EplLabels
 {
     public const int MaxCopies = 999;
 
-    /// <summary>A label whose content is one full-label bitmap (label size in dots).</summary>
+    /// <summary>
+    /// A label whose content is one full-label bitmap. The image is in reading orientation
+    /// (<see cref="PrinterConfig.LayoutWidthDots"/> × <see cref="PrinterConfig.LayoutHeightDots"/>); it is turned
+    /// by <see cref="PrinterConfig.Rotation"/> onto the printer's axes first, then the X/Y offset is applied.
+    /// </summary>
     public static byte[] Image(PrinterConfig config, MonoBitmap image, int copies)
     {
         var c = config.Normalized();
         var writer = Begin(c);
-        writer.Graphic(0, 0, image.Shifted(c.OffsetXDots, c.OffsetYDots), c.InvertGraphics);
+        writer.Graphic(0, 0, image.Rotated(c.Rotation).Shifted(c.OffsetXDots, c.OffsetYDots), c.InvertGraphics);
         writer.Command(Invariant($"P{Math.Clamp(copies, 1, MaxCopies)}"));
         return writer.ToArray();
     }

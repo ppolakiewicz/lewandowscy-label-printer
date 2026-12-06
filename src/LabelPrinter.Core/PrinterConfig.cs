@@ -16,6 +16,20 @@ public enum RollGuide
     RightEdge,
 }
 
+/// <summary>How the label (as read) is turned before it is printed: for narrow, long labels.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<LabelRotation>))]
+public enum LabelRotation
+{
+    /// <summary>The text runs across the print head.</summary>
+    None,
+
+    /// <summary>The label as read is turned 90° clockwise onto the printer's axes.</summary>
+    Clockwise,
+
+    /// <summary>The label as read is turned 90° counter-clockwise onto the printer's axes.</summary>
+    CounterClockwise,
+}
+
 /// <summary>Printer and label settings, persisted between runs.</summary>
 public sealed class PrinterConfig
 {
@@ -48,6 +62,12 @@ public sealed class PrinterConfig
     public int Darkness { get; set; } = 8;
     public int Speed { get; set; } = 2;
 
+    /// <summary>
+    /// Turn of the print. The label is laid out and previewed "as read" (<see cref="LayoutWidthDots"/> ×
+    /// <see cref="LayoutHeightDots"/>) and turned onto the printer's axes when sent.
+    /// </summary>
+    public LabelRotation Rotation { get; set; } = LabelRotation.None;
+
     /// <summary>EPL ZT (true) or ZB (false): which end of the image is printed first.</summary>
     public bool PrintTopFirst { get; set; } = true;
 
@@ -56,6 +76,14 @@ public sealed class PrinterConfig
 
     [JsonIgnore] public int LabelWidthDots => Units.MmToDots(LabelWidthMm);
     [JsonIgnore] public int LabelHeightDots => Units.MmToDots(LabelHeightMm);
+    [JsonIgnore] public bool IsRotated => Rotation != LabelRotation.None;
+
+    /// <summary>Width of the label as read (equals <see cref="LabelHeightDots"/> when the print is rotated).</summary>
+    [JsonIgnore] public int LayoutWidthDots => IsRotated ? LabelHeightDots : LabelWidthDots;
+
+    /// <summary>Height of the label as read (equals <see cref="LabelWidthDots"/> when the print is rotated).</summary>
+    [JsonIgnore] public int LayoutHeightDots => IsRotated ? LabelWidthDots : LabelHeightDots;
+
     [JsonIgnore] public int PrintWidthDots => Units.MmToDots(PrintWidthMm);
 
     /// <summary>Distance from the head's left edge to the label's left edge, depending on <see cref="RollGuide"/>.</summary>
@@ -94,6 +122,7 @@ public sealed class PrinterConfig
         c.Darkness = Math.Clamp(Darkness, MinDarkness, MaxDarkness);
         c.Speed = Math.Clamp(Speed, MinSpeed, MaxSpeed);
         c.RollGuide = Enum.IsDefined(RollGuide) ? RollGuide : RollGuide.Center;
+        c.Rotation = Enum.IsDefined(Rotation) ? Rotation : LabelRotation.None;
         return c;
     }
 
@@ -106,6 +135,7 @@ public sealed class PrinterConfig
             && LabelHeightMm.Equals(other.LabelHeightMm)
             && PrintWidthMm.Equals(other.PrintWidthMm)
             && RollGuide == other.RollGuide
+            && Rotation == other.Rotation
             && GapMm.Equals(other.GapMm)
             && OffsetXMm.Equals(other.OffsetXMm)
             && OffsetYMm.Equals(other.OffsetYMm)

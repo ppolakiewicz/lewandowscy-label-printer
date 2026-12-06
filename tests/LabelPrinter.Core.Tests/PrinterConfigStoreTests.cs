@@ -53,6 +53,24 @@ public sealed class PrinterConfigStoreTests : IDisposable
     }
 
     [Fact]
+    public void SaveThenLoad_KeepsRotationAsText()
+    {
+        PrinterConfigStore.Save(SettingsPath, new PrinterConfig { Rotation = LabelRotation.Clockwise });
+
+        Assert.Contains("\"Clockwise\"", File.ReadAllText(SettingsPath));
+        Assert.Equal(LabelRotation.Clockwise, PrinterConfigStore.Load(SettingsPath).Rotation);
+    }
+
+    [Fact]
+    public void Load_OldFileWithoutRotation_MeansNone()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!);
+        File.WriteAllText(SettingsPath, "{ \"LabelWidthMm\": 50 }");
+
+        Assert.Equal(LabelRotation.None, PrinterConfigStore.Load(SettingsPath).Rotation);
+    }
+
+    [Fact]
     public void Load_CorruptFile_GivesDefaults()
     {
         Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!);
