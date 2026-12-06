@@ -96,6 +96,11 @@ Przy pierwszym uruchomieniu program sam proponuje otwarcie ustawień. Tam:
 - **Prowadzenie rolki** – gdzie drukarka trzyma węższą rolkę: **Środek głowicy** (LP2844, etykieta 50 mm: od 27
   do 77 mm) albo **Lewa** / **Prawa krawędź głowicy** (ZT231: od 0 do 50 mm albo od 54 do 104 mm). Program sam
   przesuwa obszar druku na etykietę, a pod polem widać wyliczony zakres,
+- **Obrót wydruku** – dla wąskich, długich etykiet (krótki bok w poprzek głowicy, długi wzdłuż wysuwu):
+  **Bez obrotu** / **90° w prawo** / **90° w lewo**. Program układa tekst na etykiecie „obróconej do czytania”,
+  podgląd pokazuje ją tak, jak się ją czyta, a wydruk jest obrócony o wybrany kąt. Szerokość i wysokość etykiety
+  wpisuj zawsze fizycznie (szerokość = w poprzek głowicy, wysokość = wzdłuż wysuwu). Wydruk testowy się nie obraca,
+  a przesunięcie działa w osiach drukarki. Ustawienie zapisuje się razem z rozmiarem etykiety,
 - **Auto-kalibracja czujnika** – drukarka sama mierzy etykietę i przerwę (wysuwa kilka etykiet),
 - **Wydruk testowy** – ramka powinna leżeć na krawędzi etykiety, czarny kwadrat w prawym dolnym rogu.
   Jeśli ramka jest przesunięta, popraw „Przesunięcie” (mm). Za jasno/ciemno → „Ciemność”.
@@ -103,6 +108,15 @@ Przy pierwszym uruchomieniu program sam proponuje otwarcie ustawień. Tam:
   prowadzenie rolki),
 - **Zapisz ustawienia** (wydruk testowy i auto-kalibracja też zapisują). Zamknięcie okna z niezapisanymi
   zmianami – program zapyta, czy je zapisać.
+
+#### Wąska, długa etykieta (np. 20 × 80 mm)
+
+1. Załóż wąską rolkę i wpisz jej wymiary w „Ustawieniach drukarki” (np. szerokość 20, wysokość 80).
+2. Zrób „Wydruk testowy” – ramka ma leżeć na krawędzi etykiety.
+3. Ustaw „Obrót wydruku” na „90° w prawo” i wydrukuj tekst z okna głównego. Tekst ma biec wzdłuż długiej
+   krawędzi i wyglądać jak podgląd.
+4. Jeśli wychodzi do góry nogami, wybierz „90° w lewo”.
+5. Przy powrocie do etykiet 50 × 30 ustaw z powrotem wymiary i „Bez obrotu”.
 
 ### Gdzie są dane i kopia zapasowa
 
