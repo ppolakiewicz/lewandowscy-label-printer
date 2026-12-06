@@ -319,7 +319,7 @@ public partial class MainWindow : Window
         var config = _state.Config;
         PrinterBanner.Visibility = _printService.HasPrinter ? Visibility.Collapsed : Visibility.Visible;
         PrinterText.Text = _printService.HasPrinter
-            ? $"Drukarka: {config.PrinterName} · etykieta {config.LabelWidthMm:0.#} × {config.LabelHeightMm:0.#} mm"
+            ? $"Drukarka: {config.PrinterName} · {LabelFormatDescription.Describe(config)}"
             : "Drukarka: nie wybrano";
     }
 

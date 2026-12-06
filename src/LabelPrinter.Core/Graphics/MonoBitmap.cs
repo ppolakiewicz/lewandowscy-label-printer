@@ -83,6 +83,39 @@ public sealed class MonoBitmap
         return result;
     }
 
+    /// <summary>
+    /// Returns a turned copy (the source is unchanged). Clockwise: pixel (x, y) goes to (Height-1-y, x);
+    /// counter-clockwise: to (y, Width-1-x). Both give a Height × Width image. None gives a plain copy.
+    /// </summary>
+    public MonoBitmap Rotated(LabelRotation rotation)
+    {
+        if (rotation == LabelRotation.None)
+        {
+            return Shifted(0, 0);
+        }
+
+        var result = new MonoBitmap(Height, Width);
+        for (int y = 0; y < Height; y++)
+        {
+            for (int x = 0; x < Width; x++)
+            {
+                if (_pixels[y * Width + x])
+                {
+                    if (rotation == LabelRotation.Clockwise)
+                    {
+                        result.SetPixel(Height - 1 - y, x);
+                    }
+                    else
+                    {
+                        result.SetPixel(y, Width - 1 - x);
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
+
     public int CountBlack() => _pixels.Count(p => p);
 
     /// <summary>

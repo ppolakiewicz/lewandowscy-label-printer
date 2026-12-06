@@ -87,6 +87,7 @@ public partial class PrinterSettingsWindow : Window
         PrintWidthBox.Text = Format(config.PrintWidthMm);
         RollGuideCombo.SelectedIndex = (int)config.RollGuide;
         HeightBox.Text = Format(config.LabelHeightMm);
+        RotationCombo.SelectedIndex = (int)config.Rotation;
         GapBox.Text = Format(config.GapMm);
         OffsetXBox.Text = Format(config.OffsetXMm);
         OffsetYBox.Text = Format(config.OffsetYMm);
@@ -115,6 +116,7 @@ public partial class PrinterSettingsWindow : Window
         config.PrintWidthMm = printWidth;
         config.RollGuide = (RollGuide)RollGuideCombo.SelectedIndex;
         config.LabelHeightMm = height;
+        config.Rotation = (LabelRotation)RotationCombo.SelectedIndex;
         config.GapMm = gap;
         config.OffsetXMm = offsetX;
         config.OffsetYMm = offsetY;

@@ -38,6 +38,8 @@
 - Podgląd na żywo, liczba kopii, Drukuj (Enter / Ctrl+P).
 - Każdy wydruk zapisuje tekst w bazie / podbija licznik.
 - Okno bazy: wyszukiwanie, edycja, usuwanie, dodawanie, druk z listy, import/eksport CSV.
+- Obrót wydruku o 90° w prawo / w lewo (wąskie, długie etykiety): układ i podgląd „do czytania”, obrót
+  bitmapy dopiero przy wysyłaniu do drukarki; ustawienie w `settings.json`.
 - Ustawienia: wybór drukarki, kalibracja, wydruk testowy, domyślna czcionka.
 
 ## Etapy

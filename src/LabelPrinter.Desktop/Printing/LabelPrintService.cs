@@ -25,9 +25,9 @@ internal sealed record PrintOutcome(bool Success, string Message, StatusKind Kin
 /// </summary>
 internal sealed class LabelPrintService(AppState state)
 {
-    /// <summary>Lays the content out on the current label size (e.g. to warn about overflow before printing).</summary>
+    /// <summary>Lays the content out on the current label size as read (turned by the rotation setting only when sent) (e.g. to warn about overflow before printing).</summary>
     public LabelLayout Layout(LabelContent content) =>
-        state.Renderer.Layout(content, state.Config.LabelWidthDots, state.Config.LabelHeightDots);
+        state.Renderer.Layout(content, state.Config.LayoutWidthDots, state.Config.LayoutHeightDots);
 
     /// <summary>True when a printer is chosen in the settings.</summary>
     public bool HasPrinter => !string.IsNullOrWhiteSpace(state.Config.PrinterName);
@@ -61,7 +61,7 @@ internal sealed class LabelPrintService(AppState state)
         byte[] job;
         try
         {
-            var rendered = state.Renderer.Render(content, config.LabelWidthDots, config.LabelHeightDots);
+            var rendered = state.Renderer.Render(content, config.LayoutWidthDots, config.LayoutHeightDots);
             job = EplLabels.Image(config, rendered.Bitmap, copies);
         }
         catch (Exception ex)

@@ -73,4 +73,68 @@ public class MonoBitmapTests
         var bmp = new MonoBitmap(2, 2);
         Assert.Throws<ArgumentOutOfRangeException>(() => bmp[2, 0]);
     }
+
+    private static MonoBitmap Sample()
+    {
+        var bmp = new MonoBitmap(3, 2);
+        bmp[0, 0] = true;
+        bmp[1, 0] = true;
+        return bmp;
+    }
+
+    private static void AssertBlackExactly(MonoBitmap bmp, params (int X, int Y)[] expected)
+    {
+        Assert.Equal(expected.Length, bmp.CountBlack());
+        foreach (var (x, y) in expected)
+        {
+            Assert.True(bmp[x, y], $"({x}, {y}) should be black");
+        }
+    }
+
+    [Fact]
+    public void Rotated_Clockwise_TurnsTopLeftToTopRight()
+    {
+        var source = Sample();
+
+        var turned = source.Rotated(LabelRotation.Clockwise);
+
+        Assert.Equal((2, 3), (turned.Width, turned.Height));
+        AssertBlackExactly(turned, (1, 0), (1, 1));
+        AssertBlackExactly(source, (0, 0), (1, 0));
+        Assert.Equal((3, 2), (source.Width, source.Height));
+    }
+
+    [Fact]
+    public void Rotated_CounterClockwise_TurnsTopLeftToBottomLeft()
+    {
+        var turned = Sample().Rotated(LabelRotation.CounterClockwise);
+
+        Assert.Equal((2, 3), (turned.Width, turned.Height));
+        AssertBlackExactly(turned, (0, 2), (0, 1));
+    }
+
+    [Fact]
+    public void Rotated_None_GivesAnIndependentCopy()
+    {
+        var source = Sample();
+
+        var copy = source.Rotated(LabelRotation.None);
+
+        Assert.NotSame(source, copy);
+        Assert.Equal((3, 2), (copy.Width, copy.Height));
+        AssertBlackExactly(copy, (0, 0), (1, 0));
+        copy[2, 1] = true;
+        Assert.Equal(2, source.CountBlack());
+    }
+
+    [Fact]
+    public void Rotated_ClockwiseThenCounterClockwise_RestoresTheImage()
+    {
+        var source = Sample();
+
+        var back = source.Rotated(LabelRotation.Clockwise).Rotated(LabelRotation.CounterClockwise);
+
+        Assert.Equal((3, 2), (back.Width, back.Height));
+        AssertBlackExactly(back, (0, 0), (1, 0));
+    }
 }

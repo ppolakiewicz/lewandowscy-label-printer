@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Ustawienia drukarki"
-        Width="860" Height="735" MinWidth="760" MinHeight="695"
+        Width="860" Height="765" MinWidth="760" MinHeight="725"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
     <DockPanel Margin="12">
         <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
@@ -50,6 +50,7 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid.Resources>
                             <Style TargetType="TextBlock">
@@ -84,30 +85,40 @@
                         <TextBlock Grid.Row="4" Text="Wysokość etykiety (mm)" />
                         <TextBox Grid.Row="4" Grid.Column="1" x:Name="HeightBox" TextChanged="Settings_TextChanged" />
 
-                        <TextBlock Grid.Row="5" Text="Przerwa między etykietami (mm)" />
-                        <TextBox Grid.Row="5" Grid.Column="1" x:Name="GapBox" TextChanged="Settings_TextChanged" />
+                        <TextBlock Grid.Row="5" Text="Obrót wydruku" />
+                        <!-- Items are in the order of the LabelRotation enum. -->
+                        <ComboBox Grid.Row="5" Grid.Column="1" x:Name="RotationCombo" Margin="0,3"
+                                  SelectionChanged="Settings_SelectionChanged"
+                                  ToolTip="Wąska, długa etykieta: wybierz obrót, żeby tekst biegł wzdłuż. Jeśli wychodzi do góry nogami, wybierz drugi kierunek.">
+                            <ComboBoxItem Content="Bez obrotu" />
+                            <ComboBoxItem Content="90° w prawo" />
+                            <ComboBoxItem Content="90° w lewo" />
+                        </ComboBox>
 
-                        <TextBlock Grid.Row="6" Text="Przesunięcie w poziomie (mm)" />
-                        <TextBox Grid.Row="6" Grid.Column="1" x:Name="OffsetXBox" TextChanged="Settings_TextChanged" />
+                        <TextBlock Grid.Row="6" Text="Przerwa między etykietami (mm)" />
+                        <TextBox Grid.Row="6" Grid.Column="1" x:Name="GapBox" TextChanged="Settings_TextChanged" />
 
-                        <TextBlock Grid.Row="7" Text="Przesunięcie w pionie (mm)" />
-                        <TextBox Grid.Row="7" Grid.Column="1" x:Name="OffsetYBox" TextChanged="Settings_TextChanged" />
+                        <TextBlock Grid.Row="7" Text="Przesunięcie w poziomie (mm)" />
+                        <TextBox Grid.Row="7" Grid.Column="1" x:Name="OffsetXBox" TextChanged="Settings_TextChanged" />
 
-                        <TextBlock Grid.Row="8" Text="Ciemność druku (0–15)" />
-                        <DockPanel Grid.Row="8" Grid.Column="1" Margin="0,3">
+                        <TextBlock Grid.Row="8" Text="Przesunięcie w pionie (mm)" />
+                        <TextBox Grid.Row="8" Grid.Column="1" x:Name="OffsetYBox" TextChanged="Settings_TextChanged" />
+
+                        <TextBlock Grid.Row="9" Text="Ciemność druku (0–15)" />
+                        <DockPanel Grid.Row="9" Grid.Column="1" Margin="0,3">
                             <TextBlock x:Name="DarknessValue" DockPanel.Dock="Right" Width="24" TextAlignment="Right" Margin="0" />
                             <Slider x:Name="DarknessSlider" Minimum="0" Maximum="15" TickFrequency="1"
                                     IsSnapToTickEnabled="True" ValueChanged="DarknessSlider_ValueChanged" />
                         </DockPanel>
 
-                        <TextBlock Grid.Row="9" Text="Prędkość (1–4)" />
-                        <ComboBox Grid.Row="9" Grid.Column="1" x:Name="SpeedCombo" Margin="0,3"
+                        <TextBlock Grid.Row="10" Text="Prędkość (1–4)" />
+                        <ComboBox Grid.Row="10" Grid.Column="1" x:Name="SpeedCombo" Margin="0,3"
                                   SelectionChanged="Settings_SelectionChanged" />
 
-                        <CheckBox Grid.Row="10" Grid.ColumnSpan="2" x:Name="TopFirstCheck" Margin="0,6,0,3"
+                        <CheckBox Grid.Row="11" Grid.ColumnSpan="2" x:Name="TopFirstCheck" Margin="0,6,0,3"
                                   Content="Drukuj od góry etykiety (ZT)" Click="Settings_Click" />
 
-                        <CheckBox Grid.Row="11" Grid.ColumnSpan="2" x:Name="InvertCheck" Margin="0,3"
+                        <CheckBox Grid.Row="12" Grid.ColumnSpan="2" x:Name="InvertCheck" Margin="0,3"
                                   Content="Odwróć grafikę (tylko gdy test wychodzi w negatywie)" Click="Settings_Click" />
                     </Grid>
                 </GroupBox>

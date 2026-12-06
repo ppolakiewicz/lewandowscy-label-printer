@@ -65,9 +65,16 @@ public partial class LabelPreview : UserControl
             return;
         }
 
-        int width = config.LabelWidthDots, height = config.LabelHeightDots;
+        // The preview shows the label as read, so a rotated print has the swapped layout size.
+        int width = config.LayoutWidthDots, height = config.LayoutHeightDots;
         LabelFrame.Width = PreviewWidth;
         LabelFrame.Height = Math.Round(PreviewWidth * height / Math.Max(1, width));
+        if (LabelFrame.Height > PreviewWidth)
+        {
+            // A tall card never grows past the PreviewWidth square.
+            LabelFrame.Height = PreviewWidth;
+            LabelFrame.Width = Math.Round(PreviewWidth * width / Math.Max(1, height));
+        }
 
         try
         {
